@@ -22,10 +22,10 @@ services:
       POSTGRES_PASSWORD: secret
     volumes:
       - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro # scripts de inicialização
     ports:
       - "5432:5432"
 
-  # Interface web para gerenciamento de banco PostgreSQL (Adminer)
   adminer:
     image: adminer:latest
     container_name: adminer
